@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="McDonald's interactive Cavai-style conversational ad concept — 640×360." />
+<title>McDonald's — Find Your McMatch | Interactive Ad Concept</title>
+<style>
+  :root { --red:#DA291C; --yellow:#FFC72C; --ink:#231F20; --paper:#FFF8E7; --green:#264F36; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; min-height:100%; background:#f2f0e8; font-family:Arial,Helvetica,sans-serif; }
+  body { display:grid; min-height:100svh; place-content:center; }
+  .screen { width:min(95vw,960px); aspect-ratio:16 / 9; overflow:hidden; position:relative; border-radius:14px; box-shadow:0 28px 60px #4e320c25; background:var(--yellow); }
+  #ad { width:640px; height:360px; position:absolute; left:0; top:0; transform-origin:top left; overflow:hidden; color:var(--ink); background:linear-gradient(121deg,#FFCD37 0%,#FFC72C 67%,#F9B91C 100%); isolation:isolate; }
+  #ad::before { content:""; position:absolute; width:415px; height:420px; top:-35px; right:-125px; border-radius:46% 0 0 53%; transform:rotate(-10deg); background:var(--red); z-index:-2; }
+  #ad::after { content:""; position:absolute; inset:0; opacity:.13; pointer-events:none; z-index:9; background-image:radial-gradient(#fff 0.7px, transparent 0.7px); background-size:11px 11px; mix-blend-mode:soft-light; }
+  .orb { position:absolute; top:95px; right:28px; width:200px; height:200px; border:2px solid #ffffff3c; border-radius:50%; box-shadow:0 0 0 21px #ffffff12,0 0 0 42px #ffffff0c; }
+  .arc { position:absolute; right:-21px; top:43px; width:215px; height:44px; transform:rotate(-31deg); border-radius:50%; border-top:7px solid #ffdc6a; opacity:.66; }
+  .star { position:absolute; color:#ffe793; font-size:24px; font-weight:bold; user-select:none; animation:twinkle 2.9s ease-in-out infinite alternate; }
+  .s1{top:75px;right:30px}.s2{bottom:54px;right:216px;font-size:18px;animation-delay:.8s}.s3{right:62px;bottom:35px;font-size:18px;animation-delay:1.4s}
+  header { display:flex; align-items:center; gap:9px; position:absolute; left:24px; right:24px; top:16px; z-index:4; height:39px; }
+  .logo-frame { position:relative; width:35px; height:35px; border-radius:11px; display:grid; place-items:center; background:var(--green); overflow:hidden; box-shadow:0 5px 10px #6a320d23; }
+  .logo-frame img{position:absolute;inset:0;width:100%; height:100%; object-fit:cover;display:block;opacity:0}
+  .logo-fallback{width:25px;height:25px;display:block}
+  .brand{font-weight:900; font-size:14px; letter-spacing:-.5px; line-height:1.05}
+  .brand span{display:block; font-size:8px; font-weight:800; letter-spacing:1.65px; margin-top:3px; opacity:.67;}
+  .adlabel{margin-left:auto; padding:6px 9px; font-size:9px; font-weight:900; letter-spacing:1.1px; color:#fff; background:#821a16a1; border-radius:99px;}
+  .chat{position:absolute; left:23px; top:65px; width:363px; height:286px; border-radius:22px; padding:19px 20px; background:linear-gradient(145deg,#fffefa 0%,#fff7e6 100%); box-shadow:0 12px 22px #8c451630; z-index:3; overflow:hidden; }
+  .chat::before{content:"";position:absolute;right:-54px;bottom:-102px;width:190px;height:190px;border:1px solid #edbf5339;border-radius:50%;pointer-events:none}
+  #content{position:relative;z-index:2}
+  .eyebrow{font-size:10px; font-weight:900; letter-spacing:1.6px; color:var(--red); margin:1px 0 10px; text-transform:uppercase; display:flex; align-items:center;gap:6px;}
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--red);border-radius:50%;}
+  h1,h2,p{margin:0}
+  h1{font-size:29px; letter-spacing:-1.6px; line-height:1.06; font-weight:900; max-width:290px}
+  h2{font-size:25px;line-height:1.04;font-weight:900;letter-spacing:-1.1px;max-width:315px;}
+  .lead{font-size:12.5px; line-height:1.35; color:#62544a; margin:8px 0 12px; max-width:300px;}
+  .speech{background:#f6e9ce;border-radius:14px 14px 14px 3px;display:inline-block; font-weight:800; padding:9px 12px; font-size:13px; margin-bottom:13px; max-width:307px;}
+  .reply{background:var(--red);color:#fff;border-radius:13px 13px 3px 13px;padding:6px 10px;font-size:10px;font-weight:800;display:inline-flex;float:right;max-width:190px;margin-top:-7px;margin-bottom:9px;clear:both}
+  .clarify{clear:both;display:block;padding-top:7px;font-size:13px;font-weight:900;margin-bottom:9px;}
+  .options{display:flex;flex-direction:column;gap:7px;}
+  .intro .eyebrow{margin-bottom:7px;}
+  .intro h1{line-height:1;font-size:28px;}
+  .intro .lead{margin:6px 0 9px;font-size:12px;}
+  .intro .options{gap:6px;}
+  .intro .opt{min-height:37px;}
+  .options.two{margin-top:6px}
+  .opt{width:100%;min-height:39px;padding:0 11px; background:#fff;border:1.5px solid #efd9a8;border-radius:11px;color:var(--ink);text-align:left;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 2px 0 #e6ce9f44;transition:background .18s,transform .18s,box-shadow .18s; font-weight:850;font-size:12.6px;}
+  .opt .symbol{font-size:18px;line-height:1; width:26px;text-align:center;}
+  .opt .arrow{margin-left:auto;font-size:17px;color:var(--red);}
+  .opt:hover{background:#ffedbd;transform:translateX(3px);box-shadow:0 4px 0 #e6ce9f55;}
+  .opt:focus-visible,.cta:focus-visible,.restart:focus-visible,.back:focus-visible{outline:3px solid #2655ba;outline-offset:2px;}
+  .step1 h2{margin-bottom:9px}
+  .step1 .lead{margin:0 0 13px}
+  .step1 .options{gap:10px}
+  .step1 .opt{height:49px}
+  .result h2{font-size:26px; margin:3px 0 7px}
+  .result .lead{font-size:12px;line-height:1.4;margin:0 0 13px;max-width:280px}
+  .cta{border:0;display:inline-flex;align-items:center;gap:15px;justify-content:space-between;background:var(--red);color:#fff;font-size:12px;font-weight:900;letter-spacing:.1px;padding:12px 16px;border-radius:100px;box-shadow:0 8px 14px #b92b2351;cursor:pointer;text-decoration:none;}
+  .cta:hover{background:#b72217}
+  .restart{border:0;background:transparent;color:#7c4934;font-size:11px;font-weight:800;cursor:pointer;margin-left:9px;padding:8px 3px}
+  .back{position:absolute;bottom:12px;right:17px;background:transparent;border:0;color:#8c7557;font-weight:800;font-size:9px;cursor:pointer;z-index:4}
+  .result-badge{display:inline-block;border-radius:20px;padding:5px 8px;background:#fee49c;color:#7d3515;font-size:10px;font-weight:900;margin-bottom:8px}
+  .meta{position:absolute;right:18px;bottom:7px;color:#fff9;font-size:7px;letter-spacing:.1px;z-index:5}
+  .visual{position:absolute;right:6px;top:78px;width:252px;height:258px;display:grid;place-items:center;z-index:2;}
+  .visual::before{content:"";position:absolute;width:222px;height:222px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffc955 0%,#ed8e2025 52%,#c21b1611 71%);filter:blur(1px);}
+  #food{position:absolute;top:-6px;left:-8px;width:270px;height:270px;object-fit:contain;opacity:0;filter:drop-shadow(4px 18px 10px #651c135c);animation:floaty 3.8s ease-in-out infinite;transition:opacity .24s,transform .3s;}
+  #food.fries{left:2px;top:-14px;width:260px;height:270px}
+  #food.nuggets{left:-5px;top:-8px;width:265px;height:260px}
+  .fallback-product{display:block;position:absolute;font-size:142px;filter:drop-shadow(5px 18px 8px #64190d77);animation:floaty 3.8s ease-in-out infinite;}
+  .food-title{position:absolute;right:19px;bottom:16px;min-width:122px;text-align:center;border-radius:20px; background:#ffffffed;color:#8c261d;padding:7px 13px;font-size:10px;font-weight:900;letter-spacing:.7px;box-shadow:0 6px 15px #37190f2c;z-index:2;}
+  .transition{animation:fadein .28s ease-out both}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes floaty{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+  @keyframes twinkle{0%{opacity:.65;transform:scale(.85)}100%{opacity:1;transform:scale(1.2)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;}}
+  .site-note{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font:11px Arial, sans-serif;white-space:nowrap;color:#837d6c;text-align:center}
+  @media (max-width:690px){.screen{border-radius:7px}.site-note{font-size:9px;bottom:6px}}
+</style>
+</head>
+<body>
+<main class="screen" id="screen" aria-label="McDonald's interactive ad concept, 640 by 360">
+  <section id="ad" role="region" aria-label="McDonald's — Find Your McMatch advertisement concept">
+    <div class="orb" aria-hidden="true"></div><div class="arc" aria-hidden="true"></div>
+    <div class="star s1" aria-hidden="true">✦</div><div class="star s2" aria-hidden="true">✧</div><div class="star s3" aria-hidden="true">✦</div>
+    <header>
+      <div class="logo-frame" aria-label="McDonald's logo">
+        <img id="brandLogo" alt="McDonald's golden arches logo" src="https://eu-images.contentstack.com/v3/assets/blt5004e64d3579c43f/blt6243759afdfd4588/61e5b45c35e87a3ac8bc4840/Logo_France_Mcdo.png" />
+        <svg id="logoFallback" class="logo-fallback" viewBox="0 0 110 105" aria-hidden="true"><path d="M2 102Q8 5 31 5q19 0 24 49Q61 5 80 5q23 0 28 97H85Q81 29 72 29q-11 0-12 73H50Q49 29 38 29q-10 0-13 73Z" fill="#FFC72C"/></svg>
+      </div>
+      <div class="brand">McDonald's <span>FIND YOUR McMATCH</span></div>
+      <!-- <div class="adlabel">INTERACTIVE AD · DEMO</div> -->
+    </header>
+    <article class="chat" aria-live="polite"><div id="content"></div><button id="back" class="back" type="button" style="display:none">← Back</button></article>
+    <div class="visual" aria-hidden="true">
+      <img id="food" alt="" src="https://eu-images.contentstack.com/v3/assets/blt5004e64d3579c43f/blt4e32a970bffd0792/678e6ade3002bfd24dc1abcf/BigMac_GLOBAL_400x400px_72DPI.png" />
+      <div class="fallback-product" id="foodFallback">🍔</div>
+      <div class="food-title" id="foodTitle">BIG MAC®</div>
+    </div>
+    <!-- <div class="meta">Independent creative prototype · Not a live McDonald's promotion</div> -->
+  </section>
+</main>
+<div class="site-note">640 × 360 HTML5 interactive banner · Responsive browser preview</div>
+<script>
+(() => {
+  'use strict';
+  const assets = {
+    burger: {name:'Big Mac®', hero:'BIG MAC®', emoji:'🍔', image:'https://eu-images.contentstack.com/v3/assets/blt5004e64d3579c43f/blt4e32a970bffd0792/678e6ade3002bfd24dc1abcf/BigMac_GLOBAL_400x400px_72DPI.png', copy:'A classic double-decker, made for that proper burger craving.'},
+    chicken: {name:'Chicken McNuggets®', hero:'CHICKEN McNUGGETS®', emoji:'🍗', image:'https://eu-images.contentstack.com/v3/assets/blt5004e64d3579c43f/bltab67476dbe4577ec/678e6d18c06ae4294610b75c/Nuggets_x4_GLOBAL_400x400px_72DPI.png', copy:'Golden, crispy and ready for your favourite dipping moment.'},
+    fries: {name:'World Famous Fries®', hero:'WORLD FAMOUS FRIES®', emoji:'🍟', image:'https://eu-images.contentstack.com/v3/assets/blt5004e64d3579c43f/blt9140b786735b9fd2/678e6f62b600e6ce96102c89/PETITE_FRITES_GLOBAL_400x400px_300DPI_V2.png', copy:'Sometimes only those perfectly golden fries will do.'}
+  };
+  const state = { step:0, craving:null, hunger:null };
+  const content = document.getElementById('content');
+  const hero = document.getElementById('food');
+  const fallback = document.getElementById('foodFallback');
+  const title = document.getElementById('foodTitle');
+  const back = document.getElementById('back');
+  const screen = document.getElementById('screen');
+  function resize(){document.getElementById('ad').style.transform = `scale(${screen.clientWidth/640})`;}
+  new ResizeObserver(resize).observe(screen); resize();
+  function emit(action, detail={}) { const event={event:'mcd_ad_interaction',action,...detail}; window.dispatchEvent(new CustomEvent('mcd-ad-event',{detail:event})); try{window.parent!==window && window.parent.postMessage(event,'*')}catch(_){} }
+  function product(key){
+    const item=assets[key];
+    hero.style.opacity='0';
+    fallback.style.display='block';
+    fallback.textContent=item.emoji;
+    hero.style.display='block';
+    hero.className=key==='fries'?'fries':key==='chicken'?'nuggets':'';
+    hero.onerror=()=>{hero.style.display='none';fallback.style.display='block';fallback.textContent=item.emoji;};
+    hero.onload=()=>{hero.style.display='block';fallback.style.display='none';hero.style.opacity='1';};
+    if(hero.src!==item.image) hero.src=item.image;
+    if(hero.complete && hero.naturalWidth>0){hero.style.opacity='1';fallback.style.display='none';}
+    title.textContent=item.hero;
+  }
+  function render(){
+    let html='';
+    back.style.display=state.step===1?'block':'none';
+    if(state.step===0){
+      html=`<div class="transition intro"><div class="eyebrow">Your McDonald's mood, decoded</div><h1>What's calling<br>your name?</h1><p class="lead">Pick your craving. We’ll find your McMatch.</p><div class="options">
+          <button class="opt" data-choice="burger"><span class="symbol">🍔</span><span>Something burger-y</span><span class="arrow">›</span></button>
+          <button class="opt" data-choice="chicken"><span class="symbol">🍗</span><span>Crispy chicken bites</span><span class="arrow">›</span></button>
+          <button class="opt" data-choice="fries"><span class="symbol">🍟</span><span>Just gimme those fries</span><span class="arrow">›</span></button>
+        </div></div>`;
+      product('burger');
+    }else if(state.step===1){
+      const item=assets[state.craving];
+      html=`<div class="transition step1"><div class="eyebrow">Question 2 of 2</div><div class="reply">${item.emoji} ${item.name}</div><span class="clarify">Nice choice! One more thing...</span><h2>How big is the craving?</h2><p class="lead">No wrong answers here.</p><div class="options two">
+         <button class="opt" data-hunger="big"><span class="symbol">😋</span><span>I'm properly hungry!</span><span class="arrow">›</span></button>
+         <button class="opt" data-hunger="small"><span class="symbol">✨</span><span>Just need a little treat</span><span class="arrow">›</span></button>
+       </div></div>`;
+      product(state.craving);
+    }else{
+      const item=assets[state.craving];
+      const lead=state.hunger==='big'?`Big appetite energy? ${item.copy}`:`The little things hit different. ${item.copy}`;
+      html=`<div class="transition result"><div class="eyebrow">Your McMatch is in!</div><span class="result-badge">${state.hunger==='big'?'BIG CRAVING':'LITTLE TREAT'} · PERFECT PICK</span><h2>${item.name}</h2><p class="lead">${lead}</p><a id="finalCta" class="cta" href="https://www.mcdonalds.com/us/en-us/full-menu.html" target="_blank" rel="noopener noreferrer">Explore the menu <span>↗</span></a><button type="button" class="restart" id="restart">↻ Start again</button></div>`;
+      product(state.craving);
+    }
+    content.innerHTML=html;
+  }
+  content.addEventListener('click',(event)=>{
+    const choice=event.target.closest('[data-choice]');
+    if(choice){state.craving=choice.dataset.choice;state.step=1;emit('choose_product',{value:state.craving});render();return;}
+    const hunger=event.target.closest('[data-hunger]');
+    if(hunger){state.hunger=hunger.dataset.hunger;state.step=2;emit('choose_appetite',{value:state.hunger,product:state.craving});render();return;}
+    if(event.target.closest('#restart')){state.step=0;state.craving=null;state.hunger=null;emit('restart');render();return;}
+    if(event.target.closest('#finalCta'))emit('cta_click',{product:state.craving,appetite:state.hunger});
+  });
+  back.addEventListener('click',()=>{state.step=0;state.craving=null;state.hunger=null;emit('back');render();});
+  const logo=document.getElementById('brandLogo');
+  logo.addEventListener('load',()=>{logo.style.opacity='1';});
+  logo.addEventListener('error',()=>{logo.style.display='none';});
+  if(logo.complete && logo.naturalWidth>0) logo.style.opacity='1';
+  render();emit('impression');
+})();
+</script>
+</body>
+</html>
